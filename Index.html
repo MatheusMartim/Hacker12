@@ -1,0 +1,1121 @@
+<!DOCTYPE html>  <html lang="pt-BR">  <head>  <meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>SUPERBOT VIP IA</title>  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">  <style>  
+  
+*{  
+    margin:0;  
+    padding:0;  
+    box-sizing:border-box;  
+    font-family:'Orbitron',sans-serif;  
+}  
+  
+body{  
+    background:#000;  
+    color:#fff;  
+    overflow:hidden;  
+    position:relative;  
+}  
+  
+#matrix{  
+    position:fixed;  
+    inset:0;  
+    width:100%;  
+    height:100%;  
+    z-index:-1;  
+    opacity:.35;  
+}  
+  
+/* LOGIN */  
+  
+#loginScreen{  
+    position:fixed;  
+    inset:0;  
+    background:#000;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    z-index:99999;  
+}  
+  
+.login-box{  
+    width:90%;  
+    max-width:400px;  
+    padding:35px;  
+    border-radius:20px;  
+    border:2px solid #00e1ff;  
+    background:rgba(0,0,0,.85);  
+    box-shadow:  
+    0 0 20px #00e1ff,  
+    0 0 50px rgba(0,225,255,.5);  
+    text-align:center;  
+}  
+  
+.login-title{  
+    color:#00e1ff;  
+    font-size:28px;  
+    margin-bottom:20px;  
+    text-shadow:  
+    0 0 10px #00e1ff,  
+    0 0 25px #00e1ff;  
+}  
+  
+.login-box input{  
+    width:100%;  
+    height:50px;  
+    margin-bottom:15px;  
+    border:none;  
+    border-radius:12px;  
+    padding:0 15px;  
+    background:#111;  
+    color:#00e1ff;  
+    border:1px solid rgba(0,225,255,.4);  
+    outline:none;  
+}  
+  
+.login-box button{  
+    width:100%;  
+    height:50px;  
+    border:none;  
+    border-radius:12px;  
+    background:#00e1ff;  
+    color:#000;  
+    font-weight:800;  
+    cursor:pointer;  
+    box-shadow:  
+    0 0 15px #00e1ff,  
+    0 0 30px #00e1ff;  
+}  
+  
+#loginError{  
+    display:none;  
+    margin-top:15px;  
+    color:#ff003c;  
+    text-shadow:0 0 10px #ff003c;  
+}  
+  
+/* TOPO */  
+  
+.top{  
+    width:100%;  
+    padding:15px;  
+    display:flex;  
+    justify-content:space-between;  
+    align-items:center;  
+}  
+  
+.logo{  
+    padding:10px 20px;  
+    border-radius:14px;  
+    border:2px solid #00e1ff;  
+    color:#00e1ff;  
+    font-weight:800;  
+    box-shadow:  
+    0 0 10px #00e1ff,  
+    0 0 25px #00e1ff;  
+}  
+  
+.online-box{  
+    display:flex;  
+    align-items:center;  
+    gap:8px;  
+}  
+  
+.online-btn{  
+    width:10px;  
+    height:10px;  
+    border-radius:50%;  
+    background:#00ff00;  
+    box-shadow:  
+    0 0 10px #00ff00,  
+    0 0 20px #00ff00;  
+}  
+  
+.online-text{  
+    color:#00ff00;  
+    font-size:11px;  
+    font-weight:800;  
+    text-shadow:0 0 10px #00ff00;  
+}  
+  
+/* CONTAINER */  
+  
+.container{  
+    width:100%;  
+    height:calc(100vh - 70px);  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    padding:15px;  
+}  
+  
+.box{  
+    width:100%;  
+    max-width:1100px;  
+    padding:20px;  
+    border-radius:20px;  
+    border:2px solid #00e1ff;  
+    background:rgba(0,0,0,.75);  
+    box-shadow:  
+    0 0 20px #00e1ff,  
+    0 0 50px rgba(0,225,255,.4);  
+}  
+  
+.titulo{  
+    text-align:center;  
+    color:#00e1ff;  
+    font-size:20px;  
+    margin-bottom:15px;  
+    text-shadow:  
+    0 0 10px #00e1ff,  
+    0 0 25px #00e1ff;  
+}  
+  
+/* STATUS */  
+  
+.status{  
+    width:100%;  
+    text-align:center;  
+    padding:12px;  
+    border-radius:12px;  
+    margin-bottom:15px;  
+    font-weight:800;  
+    background:rgba(255,255,255,.05);  
+}  
+  
+.status-blue{  
+    color:#00e1ff;  
+    text-shadow:  
+    0 0 10px #00e1ff,  
+    0 0 25px #00e1ff;  
+}  
+  
+.status-green{  
+    color:#00ff66;  
+    text-shadow:  
+    0 0 10px #00ff66,  
+    0 0 25px #00ff66,  
+    0 0 50px #00ff66;  
+}  
+  
+.status-red{  
+    color:#ff003c;  
+    text-shadow:  
+    0 0 10px #ff003c,  
+    0 0 25px #ff003c,  
+    0 0 50px #ff003c;  
+}  
+  
+.status-yellow{  
+    color:#ffe600;  
+    text-shadow:  
+    0 0 10px #ffe600,  
+    0 0 25px #ffe600;  
+}  
+  
+/* HISTÓRICO */  
+  
+.historico-wrapper{  
+    width:100%;  
+    height:110px;  
+    overflow:auto;  
+    border-radius:14px;  
+    padding:8px;  
+    background:rgba(0,0,0,.45);  
+    border:1px solid rgba(0,225,255,.3);  
+    margin-bottom:18px;  
+}  
+  
+.historico{  
+    display:flex;  
+    flex-wrap:wrap;  
+    gap:8px;  
+}  
+  
+.pedra{  
+    width:42px;  
+    height:42px;  
+    border-radius:10px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    font-size:16px;  
+}  
+  
+.red{  
+    background:#ff003c;  
+    box-shadow:  
+    0 0 10px #ff003c,  
+    0 0 20px #ff003c;  
+}  
+  
+.black{  
+    background:#000;  
+    border:2px solid #00e1ff;  
+    box-shadow:  
+    0 0 10px #00e1ff;  
+}  
+  
+.white{  
+    background:#fff;  
+    color:#000;  
+    box-shadow:  
+    0 0 10px #fff;  
+}  
+  
+/* BOTÕES */  
+  
+.botoes{  
+    display:flex;  
+    justify-content:center;  
+    flex-wrap:wrap;  
+    gap:10px;  
+    margin-bottom:18px;  
+}  
+  
+.btn{  
+    width:145px;  
+    height:42px;  
+    border:none;  
+    border-radius:10px;  
+    font-size:11px;  
+    font-weight:800;  
+    cursor:pointer;  
+}  
+  
+.btn-red{  
+    background:#ff003c;  
+    color:#fff;  
+    box-shadow:0 0 10px #ff003c;  
+}  
+  
+.btn-black{  
+    background:#000;  
+    color:#fff;  
+    border:2px solid #00e1ff;  
+    box-shadow:0 0 10px #00e1ff;  
+}  
+  
+.btn-white{  
+    background:#fff;  
+    color:#000;  
+    box-shadow:0 0 10px #fff;  
+}  
+  
+/* PLACAR */  
+  
+.placar{  
+    display:flex;  
+    justify-content:center;  
+    gap:10px;  
+    flex-wrap:wrap;  
+    margin-bottom:15px;  
+}  
+  
+.score-btn{  
+    min-width:100px;  
+    height:42px;  
+    border:none;  
+    border-radius:12px;  
+    padding:0 12px;  
+    display:flex;  
+    justify-content:space-between;  
+    align-items:center;  
+    font-size:11px;  
+    font-weight:800;  
+}  
+  
+.score-btn span{  
+    font-size:16px;  
+}  
+  
+.green-btn{  
+    background:#00ff66;  
+    color:#000;  
+    box-shadow:  
+    0 0 10px #00ff66,  
+    0 0 25px #00ff66,  
+    0 0 50px #00ff66;  
+}  
+  
+.white-btn-score{  
+    background:#fff;  
+    color:#000;  
+    box-shadow:  
+    0 0 10px #fff,  
+    0 0 25px #fff,  
+    0 0 50px #fff;  
+}  
+  
+.loss-btn{  
+    background:#ff003c;  
+    color:#fff;  
+    box-shadow:  
+    0 0 10px #ff003c,  
+    0 0 25px #ff003c,  
+    0 0 50px #ff003c;  
+}  
+  
+/* RESET */  
+  
+.reset-area{  
+    display:flex;  
+    justify-content:center;  
+    gap:10px;  
+    margin-bottom:20px;  
+}  
+  
+.reset-btn{  
+    padding:8px 15px;  
+    border:none;  
+    border-radius:10px;  
+    background:#111;  
+    color:#00e1ff;  
+    font-size:10px;  
+    font-weight:800;  
+    border:1px solid #00e1ff;  
+    cursor:pointer;  
+    box-shadow:  
+    0 0 10px #00e1ff;  
+}  
+  
+/* BOLA */  
+  
+.sinal-area{  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    margin-top:20px;  
+}  
+  
+.signal-ball{  
+    width:260px;  
+    height:260px;  
+    border-radius:50%;  
+    background:#fff;  
+    transition:.4s;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    box-shadow:  
+    0 0 25px rgba(255,255,255,.8),  
+    inset 0 0 25px rgba(255,255,255,.8);  
+}  
+  
+#signalText{  
+    font-size:120px;  
+    font-weight:800;  
+}  
+  
+</style>  </head>  <body>  <canvas id="matrix"></canvas>
+
+<!-- LOGIN -->  <div id="loginScreen">  <div class="login-box">  
+
+    <div class="login-title">  
+        SUPERBOT VIP IA  
+    </div>  
+
+    <input type="text"  
+    id="loginUser"  
+    placeholder="LOGIN">  
+
+    <input type="password"  
+    id="loginPass"  
+    placeholder="SENHA">  
+
+    <button onclick="fazerLogin()">  
+        ENTRAR  
+    </button>  
+
+    <div id="loginError">  
+        LOGIN OU SENHA INVÁLIDO  
+    </div>  
+
+</div>
+
+</div>  <!-- TOPO -->  <div class="top">  <div class="logo">  
+    SUPERBOT VIP  
+</div>  
+
+<div class="online-box">  
+
+    <div class="online-btn"></div>  
+
+    <div class="online-text">  
+        ONLINE  
+    </div>  
+
+</div>
+
+</div>  <!-- CONTAINER -->  <div class="container">  <div class="box">  
+
+    <div class="titulo">  
+        HISTÓRICO DA BLAZE  
+    </div>  
+
+    <div class="status status-blue"  
+    id="statusText">  
+        AGUARDANDO PADRÃO...  
+    </div>  
+
+    <div class="historico-wrapper">  
+
+        <div class="historico"  
+        id="historico"></div>  
+
+    </div>  
+
+    <div class="botoes">  
+
+        <button class="btn btn-red"  
+        onclick="addCor('red')">  
+            🔴 VERMELHO  
+        </button>  
+
+        <button class="btn btn-black"  
+        onclick="addCor('black')">  
+            ⚫ PRETO  
+        </button>  
+
+        <button class="btn btn-white"  
+        onclick="addCor('white')">  
+            ⚪ BRANCO  
+        </button>  
+
+    </div>  
+
+    <div class="placar">  
+
+        <div class="score-btn green-btn">  
+            GREEN  
+            <span id="greenCount">0</span>  
+        </div>  
+
+        <div class="score-btn white-btn-score">  
+            BRANCO  
+            <span id="whiteCount">0</span>  
+        </div>  
+
+        <div class="score-btn loss-btn">  
+            LOSS  
+            <span id="lossCount">0</span>  
+        </div>  
+
+    </div>  
+
+    <div class="reset-area">  
+
+        <button class="reset-btn"  
+        onclick="resetHistorico()">  
+            LIMPAR  
+        </button>  
+
+        <button class="reset-btn"  
+        onclick="resetPlacar()">  
+            RESET  
+        </button>  
+
+    </div>  
+
+    <div class="sinal-area">  
+
+        <div class="signal-ball"  
+        id="signalBall">  
+
+            <div id="signalText">  
+                ...  
+            </div>  
+
+        </div>  
+
+    </div>  
+
+</div>
+
+</div>  <script>  
+  
+/* 50 LOGIN E SENHAS */  
+  
+const usuarios = [  
+  
+{login:'vip1',senha:'1231'},  
+{login:'vip2',senha:'1232'},  
+{login:'vip3',senha:'1233'},  
+{login:'vip4',senha:'1234'},  
+{login:'vip5',senha:'1235'},  
+{login:'vip6',senha:'1236'},  
+{login:'vip7',senha:'1237'},  
+{login:'vip8',senha:'1238'},  
+{login:'vip9',senha:'1239'},  
+{login:'vip10',senha:'1240'},  
+  
+{login:'gold1',senha:'2241'},  
+{login:'gold2',senha:'2242'},  
+{login:'gold3',senha:'2243'},  
+{login:'gold4',senha:'2244'},  
+{login:'gold5',senha:'2245'},  
+{login:'gold6',senha:'2246'},  
+{login:'gold7',senha:'2247'},  
+{login:'gold8',senha:'2248'},  
+{login:'gold9',senha:'2249'},  
+{login:'gold10',senha:'2250'},  
+  
+{login:'blaze1',senha:'3251'},  
+{login:'blaze2',senha:'3252'},  
+{login:'blaze3',senha:'3253'},  
+{login:'blaze4',senha:'3254'},  
+{login:'blaze5',senha:'3255'},  
+{login:'blaze6',senha:'3256'},  
+{login:'blaze7',senha:'3257'},  
+{login:'blaze8',senha:'3258'},  
+{login:'blaze9',senha:'3259'},  
+{login:'blaze10',senha:'3260'},  
+  
+{login:'admin1',senha:'4261'},  
+{login:'admin2',senha:'4262'},  
+{login:'admin3',senha:'4263'},  
+{login:'admin4',senha:'4264'},  
+{login:'admin5',senha:'4265'},  
+{login:'admin6',senha:'4266'},  
+{login:'admin7',senha:'4267'},  
+{login:'admin8',senha:'4268'},  
+{login:'admin9',senha:'4269'},  
+{login:'admin10',senha:'4270'},  
+  
+{login:'super1',senha:'5271'},  
+{login:'super2',senha:'5272'},  
+{login:'super3',senha:'5273'},  
+{login:'super4',senha:'5274'},  
+{login:'super5',senha:'5275'},  
+{login:'super6',senha:'5276'},  
+{login:'super7',senha:'5277'},  
+{login:'super8',senha:'5278'},  
+{login:'super9',senha:'5279'},  
+{login:'super10',senha:'5280'}  
+  
+];  
+  
+function fazerLogin(){  
+  
+    const user =  
+    document.getElementById(  
+    'loginUser').value;  
+  
+    const pass =  
+    document.getElementById(  
+    'loginPass').value;  
+  
+    const acesso =  
+    usuarios.find(u =>  
+  
+        u.login === user &&  
+        u.senha === pass  
+  
+    );  
+  
+    if(acesso){  
+  
+        document.getElementById(  
+        'loginScreen'  
+        ).style.display = 'none';  
+  
+    }else{  
+  
+        document.getElementById(  
+        'loginError'  
+        ).style.display = 'block';  
+  
+    }  
+  
+}  
+  
+let historico = [];  
+  
+let greens = 0;  
+let whites = 0;  
+let losses = 0;  
+  
+let entradaAtiva = false;  
+let tentativaGale = 0;  
+let corSugerida = null;  
+  
+const estrategias = [
+
+{padrao:['V','P','V','V','V','V','V'],sinal:'V'},
+{padrao:['B','B','V','V'],sinal:'V'},
+{padrao:['P','P','V','P','P'],sinal:'V'},
+
+{padrao:['B','B','V','V','V','V','P'],sinal:'V'},
+{padrao:['P','V','P','P','P','P','P','P'],sinal:'P'},
+{padrao:['B','P','P','P','P','P'],sinal:'V'},
+{padrao:['B','V','V','V','V','V'],sinal:'P'},
+{padrao:['B','B','P','P','P'],sinal:'V'},
+{padrao:['P','P','V','V','V','P','P'],sinal:'P'},
+{padrao:['P','V','V','P','V'],sinal:'V'},
+{padrao:['P','P','V','P','P','V'],sinal:'V'},
+{padrao:['V','V','P','V','V','P','V','V'],sinal:'P'},
+{padrao:['P','P','V','P','V','V','P'],sinal:'V'},
+{padrao:['P','V','P','P','V','P','V'],sinal:'V'},
+{padrao:['V','V','P','V','B'],sinal:'P'},
+{padrao:['B','P','P','V','V','V'],sinal:'P'},
+{padrao:['P','P','P','V','P','V','V','V'],sinal:'V'},
+{padrao:['P','P','V','P','P'],sinal:'V'},
+{padrao:['V','P','P','V','V','P','V','P','V','V','V'],sinal:'P'},
+
+{padrao:['R','R','B'],sinal:'R'},
+{padrao:['R','B','R'],sinal:'R'},
+{padrao:['B','R','R'],sinal:'B'},
+{padrao:['B','B','R'],sinal:'B'},
+{padrao:['B','R','B'],sinal:'B'},
+{padrao:['R','B','B'],sinal:'R'}
+
+];
+  
+function converter(cor){  
+  
+    if(cor === 'red') return 'V';  
+    if(cor === 'black') return 'P';  
+    if(cor === 'white') return 'B';  
+  
+}  
+  
+function setStatus(texto,cor){  
+  
+    const status =  
+    document.getElementById(  
+    'statusText');  
+  
+    status.innerHTML = texto;  
+  
+    status.classList.remove(  
+    'status-blue',  
+    'status-green',  
+    'status-red',  
+    'status-yellow'  
+    );  
+  
+    status.classList.add(cor);  
+  
+}  
+  
+function addCor(cor){  
+  
+    historico.unshift(cor);  
+  
+    verificarResultado(cor);  
+  
+    analisar();  
+  
+    render();  
+  
+}  
+  
+function analisar(){  
+  
+    if(entradaAtiva) return;  
+  
+    const atual =  
+    historico.map(converter);  
+  
+    estrategias.forEach(estrategia=>{  
+  
+        const tamanho =  
+        estrategia.padrao.length;  
+  
+        const ultimos =  
+        atual.slice(0,tamanho);  
+  
+        const invertido =  
+        [...ultimos].reverse();  
+  
+        let bateu = true;  
+  
+        for(let i = 0; i < tamanho; i++){  
+  
+            if(  
+                estrategia.padrao[i]  
+                !== invertido[i]  
+            ){  
+  
+                bateu = false;  
+                break;  
+  
+            }  
+  
+        }  
+  
+        if(bateu){  
+  
+            entradaAtiva = true;  
+  
+            tentativaGale = 0;  
+  
+            const ball =  
+            document.getElementById(  
+            'signalBall');  
+  
+            const text =  
+            document.getElementById(  
+            'signalText');  
+  
+            if(estrategia.sinal === 'V'){  
+  
+                corSugerida = 'red';  
+  
+                text.innerHTML = '🔴';  
+  
+                ball.style.background =  
+                '#ff003c';  
+  
+                ball.style.border =  
+                'none';  
+  
+                ball.style.boxShadow =  
+                `  
+                0 0 40px #ff003c,  
+                0 0 80px #ff003c,  
+                inset 0 0 40px #ff003c  
+                `;  
+  
+            }  
+  
+            if(estrategia.sinal === 'P'){  
+  
+                corSugerida = 'black';  
+  
+                text.innerHTML = '⚫';  
+  
+                ball.style.background =  
+                '#000';  
+  
+                ball.style.border =  
+                '5px solid #00e1ff';  
+  
+                ball.style.boxShadow =  
+                `  
+                0 0 40px #00e1ff,  
+                0 0 80px #00e1ff,  
+                inset 0 0 40px #00e1ff  
+                `;  
+  
+            }  
+  
+        }  
+  
+    });  
+  
+}  
+  
+function verificarResultado(cor){  
+  
+    if(!entradaAtiva) return;  
+  
+    /* BRANCO */  
+  
+    if(cor === 'white'){  
+  
+        whites++;  
+  
+        atualizarPlacar();  
+  
+        entradaAtiva = false;  
+  
+        tentativaGale = 0;  
+  
+        resetBall();  
+  
+        setStatus(  
+        '⚪ BRANCO',  
+        'status-yellow'  
+        );  
+  
+        return;  
+  
+    }  
+  
+    /* GREEN */  
+  
+    if(cor === corSugerida){  
+  
+        greens++;  
+  
+        atualizarPlacar();  
+  
+        entradaAtiva = false;  
+  
+        tentativaGale = 0;  
+  
+        resetBall();  
+  
+        setStatus(  
+        '✅ GREEN',  
+        'status-green'  
+        );  
+  
+        return;  
+  
+    }  
+  
+    /* GALE 1 */  
+  
+    if(tentativaGale === 0){  
+  
+        tentativaGale = 1;  
+  
+        setStatus(  
+        '⚠️ FAZER GALE 1',  
+        'status-yellow'  
+        );  
+  
+        return;  
+  
+    }  
+  
+    /* LOSS */  
+  
+    if(tentativaGale === 1){  
+  
+        losses++;  
+  
+        atualizarPlacar();  
+  
+        entradaAtiva = false;  
+  
+        tentativaGale = 0;  
+  
+        resetBall();  
+  
+        setStatus(  
+        '❌ LOSS',  
+        'status-red'  
+        );  
+  
+        return;  
+  
+    }  
+  
+}  
+  
+function resetBall(){  
+  
+    const ball =  
+    document.getElementById(  
+    'signalBall');  
+  
+    const text =  
+    document.getElementById(  
+    'signalText');  
+  
+    text.innerHTML = '...';  
+  
+    ball.style.background =  
+    '#fff';  
+  
+    ball.style.border =  
+    'none';  
+  
+    ball.style.boxShadow =  
+    `  
+    0 0 25px rgba(255,255,255,.8),  
+    inset 0 0 25px rgba(255,255,255,.8)  
+    `;  
+  
+}  
+  
+function render(){  
+  
+    const box =  
+    document.getElementById(  
+    'historico');  
+  
+    box.innerHTML = '';  
+  
+    historico.forEach(cor=>{  
+  
+        const pedra =  
+        document.createElement('div');  
+  
+        pedra.classList.add('pedra');  
+  
+        if(cor === 'red'){  
+  
+            pedra.classList.add('red');  
+            pedra.innerHTML = '🔴';  
+  
+        }  
+  
+        if(cor === 'black'){  
+  
+            pedra.classList.add('black');  
+            pedra.innerHTML = '⚫';  
+  
+        }  
+  
+        if(cor === 'white'){  
+  
+            pedra.classList.add('white');  
+            pedra.innerHTML = '⚪';  
+  
+        }  
+  
+        box.appendChild(pedra);  
+  
+    });  
+  
+}  
+  
+function atualizarPlacar(){  
+  
+    document.getElementById(  
+    'greenCount').innerHTML =  
+    greens;  
+  
+    document.getElementById(  
+    'whiteCount').innerHTML =  
+    whites;  
+  
+    document.getElementById(  
+    'lossCount').innerHTML =  
+    losses;  
+  
+}  
+  
+function resetHistorico(){  
+  
+    historico = [];  
+  
+    render();  
+  
+    setStatus(  
+    'AGUARDANDO PADRÃO...',  
+    'status-blue'  
+    );  
+  
+}  
+  
+function resetPlacar(){  
+  
+    greens = 0;  
+    whites = 0;  
+    losses = 0;  
+  
+    atualizarPlacar();  
+  
+}  
+  
+/* MATRIX */  
+  
+const canvas =  
+document.getElementById('matrix');  
+  
+const ctx =  
+canvas.getContext('2d');  
+  
+function resizeCanvas(){  
+  
+    canvas.width =  
+    window.innerWidth;  
+  
+    canvas.height =  
+    window.innerHeight;  
+  
+}  
+  
+resizeCanvas();  
+  
+const letras =  
+'01SUPERBOTVIP777';  
+  
+const matrix =  
+letras.split('');  
+  
+const fontSize = 16;  
+  
+let columns =  
+Math.floor(canvas.width / fontSize);  
+  
+let drops = [];  
+  
+function resetMatrix(){  
+  
+    columns =  
+    Math.floor(canvas.width / fontSize);  
+  
+    drops = [];  
+  
+    for(let x = 0; x < columns; x++){  
+  
+        drops[x] = 1;  
+  
+    }  
+  
+}  
+  
+resetMatrix();  
+  
+function drawMatrix(){  
+  
+    ctx.fillStyle =  
+    'rgba(0,0,0,0.08)';  
+  
+    ctx.fillRect(  
+    0,  
+    0,  
+    canvas.width,  
+    canvas.height  
+    );  
+  
+    ctx.fillStyle =  
+    '#00e1ff';  
+  
+    ctx.shadowColor =  
+    '#00e1ff';  
+  
+    ctx.shadowBlur = 12;  
+  
+    ctx.font =  
+    fontSize + 'px Orbitron';  
+  
+    for(let i = 0; i < drops.length; i++){  
+  
+        const text =  
+        matrix[  
+        Math.floor(  
+        Math.random() *  
+        matrix.length  
+        )];  
+  
+        ctx.fillText(  
+        text,  
+        i * fontSize,  
+        drops[i] * fontSize  
+        );  
+  
+        if(  
+            drops[i] * fontSize >  
+            canvas.height  
+            &&  
+            Math.random() > 0.975  
+        ){  
+  
+            drops[i] = 0;  
+  
+        }  
+  
+        drops[i]++;  
+  
+    }  
+  
+}  
+  
+setInterval(drawMatrix,35);  
+  
+window.addEventListener(  
+'resize',()=>{  
+  
+    resizeCanvas();  
+  
+    resetMatrix();  
+  
+});  
+  
+</script>  </body>  
+</html>
